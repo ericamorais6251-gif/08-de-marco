@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0a1628">
+<title>08 de Março – Monitor de Gastos Públicos</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #00e676; --verde2: #00bfa5; --azul: #0a1628;
+    --azul2: #0d2040; --azul3: #1a3a6b; --branco: #f0f4ff;
+    --cinza: #8899bb; --acento: #ffb300;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'DM Sans',sans-serif; background:var(--azul); color:var(--branco); min-height:100vh; overflow-x:hidden; }
+
+  header { background:linear-gradient(135deg,var(--azul2) 0%,var(--azul3) 100%); padding:20px 16px 16px; text-align:center; border-bottom:2px solid var(--verde); box-shadow:0 4px 30px rgba(0,230,118,0.15); }
+  .logo-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(0,230,118,0.1); border:1px solid rgba(0,230,118,0.3); border-radius:50px; padding:5px 14px; margin-bottom:10px; }
+  .logo-badge span { font-family:'Syne',sans-serif; font-size:10px; font-weight:700; letter-spacing:2px; color:var(--verde); text-transform:uppercase; }
+  .dot { width:7px; height:7px; background:var(--verde); border-radius:50%; animation:pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
+  header h1 { font-family:'Syne',sans-serif; font-size:20px; font-weight:800; line-height:1.2; }
+  header h1 span { color:var(--verde); }
+  header p { font-size:11px; color:var(--cinza); margin-top:5px; }
+
+  .nav-tabs { display:flex; background:var(--azul2); border-bottom:1px solid rgba(255,255,255,0.08); overflow-x:auto; scrollbar-width:none; }
+  .nav-tabs::-webkit-scrollbar { display:none; }
+  .tab { flex:1; min-width:70px; padding:12px 6px; text-align:center; font-family:'Syne',sans-serif; font-size:10px; font-weight:600; color:var(--cinza); cursor:pointer; border-bottom:2px solid transparent; transition:all 0.2s; }
+  .tab.active { color:var(--verde); border-bottom-color:var(--verde); }
+  .tab-icon { font-size:16px; display:block; margin-bottom:2px; }
+
+  .content { padding:14px; }
+  .section { display:none; animation:fadeIn 0.3s ease; }
+  .section.active { display:block; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
+
+  .section-title { font-family:'Syne',sans-serif; font-size:13px; font-weight:800; color:var(--branco); margin-bottom:10px; margin-top:14px; display:flex; align-items:center; gap:8px; }
+  .section-title::after { content:''; flex:1; height:1px; background:rgba(255,255,255,0.08); }
+  .section-title:first-child { margin-top:0; }
+
+  .btn-acesso { display:flex; align-items:center; gap:12px; background:var(--azul2); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:15px; margin-bottom:10px; cursor:pointer; text-decoration:none; color:var(--branco); transition:all 0.2s; width:100%; }
+  .btn-acesso:active { transform:scale(0.97); border-color:var(--verde); }
+  .btn-acesso .icone { font-size:26px; min-width:34px; text-align:center; }
+  .btn-acesso .info { flex:1; text-align:left; }
+  .btn-acesso .info strong { font-family:'Syne',sans-serif; font-size:13px; font-weight:700; display:block; margin-bottom:3px; }
+  .btn-acesso .info span { font-size:11px; color:var(--cinza); line-height:1.4; }
+  .btn-acesso .seta { color:var(--verde); font-size:16px; }
+  .btn-acesso.destaque { border-color:rgba(0,230,118,0.3); background:rgba(0,230,118,0.06); }
+  .btn-acesso.alerta-btn { border-color:rgba(255,82,82,0.3); background:rgba(255,82,82,0.06); }
+  .btn-acesso.amarelo { border-color:rgba(255,179,0,0.3); background:rgba(255,179,0,0.06); }
+
+  .card { background:var(--azul2); border:1px solid rgba(255,255,255,0.07); border-radius:14px; padding:16px; margin-bottom:12px; }
+  .card-title { font-family:'Syne',sans-serif; font-size:13px; font-weight:700; margin-bottom:10px; }
+  .info-row { display:flex; align-items:flex-start; gap:10px; padding:10px; background:rgba(255,255,255,0.03); border-radius:10px; margin-bottom:6px; }
+  .info-row .ii { font-size:18px; min-width:24px; }
+  .info-row .it { font-size:12px; color:var(--cinza); line-height:1.4; }
+  .info-row .it strong { color:var(--branco); display:block; font-size:13px; margin-bottom:1px; }
+
+  .alerta-box { background:rgba(255,82,82,0.08); border:1px solid rgba(255,82,82,0.25); border-radius:12px; padding:14px; margin-bottom:10px; }
+  .alerta-box h4 { color:#ff5252; font-size:13px; font-family:'Syne',sans-serif; margin-bottom:6px; }
+  .alerta-box p { font-size:12px; color:var(--cinza); line-height:1.5; }
+
+  .sobre-hero { background:linear-gradient(135deg,rgba(0,230,118,0.1),rgba(26,58,107,0.5)); border:1px solid rgba(0,230,118,0.2); border-radius:16px; padding:22px; text-align:center; margin-bottom:14px; }
+  .sobre-hero h2 { font-family:'Syne',sans-serif; font-size:17px; font-weight:800; margin-bottom:8px; }
+  .sobre-hero p { font-size:12px; color:var(--cinza); line-height:1.6; }
+
+  footer { text-align:center; padding:18px; font-size:11px; color:var(--cinza); border-top:1px solid rgba(255,255,255,0.06); margin-top:8px; }
+  footer strong { color:var(--verde); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-badge"><div class="dot"></div><span>Fiscalização Nacional</span></div>
+  <h1>08 de Março<br><span>Monitor de Gastos Públicos</span></h1>
+  <p>🇧🇷 Fiscalize prefeitos, deputados e senadores em todo o Brasil</p>
+</header>
+
+<div class="nav-tabs">
+  <div class="tab active" onclick="showTab('fiscalizar',this)"><span class="tab-icon">🔍</span>FISCALIZAR</div>
+  <div class="tab" onclick="showTab('politicos',this)"><span class="tab-icon">🏛️</span>POLÍTICOS</div>
+  <div class="tab" onclick="showTab('denunciar',this)"><span class="tab-icon">🚨</span>DENUNCIAR</div>
+  <div class="tab" onclick="showTab('sobre',this)"><span class="tab-icon">ℹ️</span>SOBRE</div>
+</div>
+
+<div class="content">
+
+<!-- FISCALIZAR -->
+<div id="fiscalizar" class="section active">
+
+  <div class="section-title">🎯 Portais Oficiais — Acesso Direto</div>
+
+  <a class="btn-acesso destaque" href="https://portaltransparencia.gov.br" target="_blank">
+    <span class="icone">🌐</span>
+    <div class="info"><strong>Portal da Transparência</strong><span>Consulte gastos, contratos e convênios de qualquer município ou órgão federal</span></div>
+    <span class="seta">→</span>
+  </a>
+
+  <a class="btn-acesso destaque" href="https://portaltransparencia.gov.br/emendas" target="_blank">
+    <span class="icone">💸</span>
+    <div class="info"><strong>Emendas Parlamentares</strong><span>Veja quanto cada deputado e senador destinou e para onde foi o dinheiro</span></div>
+    <span class="seta">→</span>
+  </a>
+
+  <a class="btn-acesso destaque" href="https://portaltransparencia.gov.br/despesas" target="_blank">
+    <span class="icone">📊</span>
+    <div class="info"><strong>Despesas do Governo Federal</strong><span>Consulte todas as despesas pagas pela União em tempo real</span></div>
+    <span class="seta">→</span>
+  </a>
+
+  <a class="btn-acesso" href="https://comprasnet.gov.br" target="_blank">
+    <span class="icone">🛒</span>
+    <div class="info"><strong>Compras Governamentais</strong><span>Licitações, pregões e contratos do governo federal</span></div>
+    <span class="seta">→</span>
+  </a>
+
+  <a class="btn-acesso" href="https://paineis.cgu.gov.br" target="_blank">
+    <span class="icone">📈</span>
+    <div class="info"><strong>Painéis CGU</strong><span>Dados de saúde, educação, obras e transferências por município</span></div>
+    <span class="seta">→</span>
+  </a>
+
+  <a class="btn-acesso" href="https://www.tcu.gov.br" target="_blank">
+    <span class="icone">⚖️</span>
+    <div class="info"><strong>TCU – Tribunal de Contas da União</strong><span>Fiscalização e controle dos gastos públicos federais</span></div>
+    <span class="seta">→</span>
+  </a>
+
+</div>
+
+<!-- POLÍTICOS -->
+<div id="politicos" class="section">
+
+  <div class="section-title">👑 Deputados Federais</div>
+
+  <a class="btn-acesso destaque" href="https://www.camara.leg.br/deputados" target="_blank">
+    <span class="icone">🏛️</span>
+    <div class="info"><strong>Câmara dos Deputados</strong><span>Votações, presença, gastos de gabinete e emendas de cada deputado federal</span></div>
+    <span class="seta">→</span>
+  </a>
+
+  <a class="btn-acesso destaque" href="https://www.camara.leg.br/cota-parlamentar" target="_blank">
+    <span class="icone">💰</span>
+    <div class="info"><strong>Cota Parlamentar</strong><span>Quanto cada deputado gastou com passagens, combustível, alimentação e mais</span></div>
+    <span class="seta">→</span>
+  </a>
+
+  <div class="section-title">🎖️ Senadores</div>
+
+  <a class="btn-acesso" href="https://www25.senado.leg.br/web/senadores" target="_blank">
+    <span class="icone">🎖️</span>
+    <div class="info"><strong>Senado Federal</strong><span>Fiscalize votações, gastos e atuação de cada senador</span></div>
+    <span class="seta">→</span>
+  </a>
+
+  <a class="btn-acesso" href="https://www12.senado.leg.br/transparencia/sen" target="_blank">
+    <span class="icone">💳</span>
+    <div class="info"><strong>Gastos dos Senadores</strong><span>Verba de gabinete, passagens e despesas detalhadas</span></div>
+    <span class="seta">→</span>
+  </a>
+
+  <div class="section-title">🏙️ Prefeitos e Municípios</div>
+
+  <a class="btn-acesso amarelo" href="https://portaltransparencia.gov.br/estados-e-municipios" target="_blank">
+    <span class="icone">🏙️</span>
+    <div class="info"><strong>Gastos por Município</strong><span>Busque qualquer cidade do Brasil — veja todos os repasses e gastos federais</span></div>
+    <span class="seta">→</span>
+  </a>
+
+  <a class="btn-acesso amarelo" href="https://consultaesic.cgu.gov.br" target="_blank">
+    <span class="icone">📬</span>
+    <div class="info"><strong>e-SIC – Pedido de Informação</strong><span>Solicite dados a qualquer prefeitura ou órgão público do Brasil</span></div>
+    <span class="seta">→</span>
+  </a>
+
+  <div class="section-title">📋 Deputados Estaduais</div>
+
+  <a class="btn-acesso" href="https://portaltransparencia.gov.br/estados-e-municipios" target="_blank">
+    <span class="icone">🗺️</span>
+    <div class="info"><strong>Assembleias Legislativas — todos os estados</strong><span>Selecione seu estado no portal federal para acessar a assembleia correta</span></div>
+    <span class="seta">→</span>
+  </a>
+
+</div>
+
+<!-- DENUNCIAR -->
+<div id="denunciar" class="section">
+
+  <div class="section-title">🚨 Canais Oficiais de Denúncia</div>
+
+  <a class="btn-acesso alerta-btn" href="https://falabr.cgu.gov.br" target="_blank">
+    <span class="icone">📢</span>
+    <div class="info"><strong>Fala.BR – Denúncia Oficial</strong><span>Canal oficial do governo federal para denunciar irregularidades, corrupção e desvios</span></div>
+    <span class="seta">→</span>
+  </a>
+
+  <a class="btn-acesso alerta-btn" href="https://www.mpf.mp.br/servicos/ouvidoria" target="_blank">
+    <span class="icone">⚖️</span>
+    <div class="info"><strong>Ministério Público Federal</strong><span>Denuncie crimes contra o patrimônio público diretamente ao MPF</span></div>
+    <span class="seta">→</span>
+  </a>
+
+  <a class="btn-acesso alerta-btn" href="https://www.pf.gov.br" target="_blank">
+    <span class="icone">🚔</span>
+    <div class="info"><strong>Polícia Federal</strong><span>Denuncie crimes contra a administração pública e desvio de verbas federais</span></div>
+    <span class="seta">→</span>
+  </a>
+
+  <a class="btn-acesso alerta-btn" href="https://www.tse.jus.br/ouvidoria" target="_blank">
+    <span class="icone">🗳️</span>
+    <div class="info"><strong>TSE – Crimes Eleitorais</strong><span>Denuncie compra de votos, fraude eleitoral e irregularidades de candidatos</span></div>
+    <span class="seta">→</span>
+  </a>
+
+  <a class="btn-acesso amarelo" href="https://www.tcu.gov.br/ouvidoria" target="_blank">
+    <span class="icone">🏛️</span>
+    <div class="info"><strong>TCU – Ouvidoria</strong><span>Denuncie irregularidades em contratos, obras e gastos públicos federais</span></div>
+    <span class="seta">→</span>
+  </a>
+
+  <div class="alerta-box" style="margin-top:14px;">
+    <h4>⚠️ Seus direitos como cidadão</h4>
+    <p>Pela <strong>Lei de Acesso à Informação (Lei 12.527/2011)</strong>, qualquer cidadão pode pedir informações a qualquer órgão público. Prazo de resposta: até <strong>20 dias úteis</strong>.</p>
+  </div>
+
+  <div class="alerta-box">
+    <h4>🛡️ Proteção ao denunciante</h4>
+    <p>A <strong>Lei 13.964/2019</strong> protege quem denuncia irregularidades de boa-fé. Você pode denunciar com sigilo garantido pelo Estado.</p>
+  </div>
+
+</div>
+
+<!-- SOBRE -->
+<div id="sobre" class="section">
+
+  <div class="sobre-hero">
+    <div style="font-size:40px;margin-bottom:10px;">🇧🇷</div>
+    <h2>08 de Março<br>Monitor de Gastos Públicos</h2>
+    <p>Ferramenta gratuita de fiscalização cidadã, doada à sociedade brasileira em 8 de março de 2026. Para que todo brasileiro possa fiscalizar qualquer político do país.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📜 Registro Oficial</div>
+    <div class="info-row"><span class="ii">🏛️</span><div class="it"><strong>Cartório de Títulos – Luziânia-GO</strong>Protocolo nº 0058147 / Registro nº 0000032</div></div>
+    <div class="info-row"><span class="ii">🌐</span><div class="it"><strong>Domínio oficial</strong>08demarco.org.br</div></div>
+    <div class="info-row"><span class="ii">📅</span><div class="it"><strong>Lançamento</strong>8 de março de 2026</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">👩‍💼 Criadora</div>
+    <div class="info-row"><span class="ii">⭐</span><div class="it"><strong>Erica Morais</strong>Fundadora e Presidente – CNO Cibernacional Operations</div></div>
+    <div class="info-row"><span class="ii">🏆</span><div class="it"><strong>Comenda Nacional Chico Xavier</strong>Categoria Justiça, 2019</div></div>
+    <div class="info-row"><span class="ii">🔐</span><div class="it"><strong>18 anos de experiência</strong>Cibersegurança e transparência pública</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⚖️ Base Legal</div>
+    <div class="info-row"><span class="ii">📖</span><div class="it"><strong>Lei de Acesso à Informação</strong>Lei nº 12.527/2011</div></div>
+    <div class="info-row"><span class="ii">📖</span><div class="it"><strong>Lei de Responsabilidade Fiscal</strong>LC nº 101/2000</div></div>
+    <div class="info-row"><span class="ii">📖</span><div class="it"><strong>Marco Civil da Internet</strong>Lei nº 12.965/2014</div></div>
+    <div class="info-row"><span class="ii">📖</span><div class="it"><strong>Lei Anticorrupção</strong>Lei nº 12.846/2013</div></div>
+  </div>
+
+</div>
+</div>
+
+<footer>
+  Desenvolvido por <strong>CNO – Cibernacional Operations</strong><br>
+  Doado gratuitamente à sociedade brasileira 🇧🇷<br>
+  <span style="font-size:10px;">Fiscalizar é um direito. Transparência é obrigação.</span>
+</footer>
+
+<script>
+  function showTab(id, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+  }
+</script>
+</body>
+</html>
